@@ -140,7 +140,7 @@ function qrattend_base_url(): string
     
     $script = $_SERVER['SCRIPT_NAME'] ?? '';
     $pos = strpos($script, '/public/');
-    $basePath = $pos !== false ? substr($script, 0, $pos + 7) : dirname($script);
+    $basePath = $pos !== false ? substr($script, 0, $pos + 7) : '/';
     return $scheme . '://' . $host . rtrim($basePath, '/');
 }
 define('APP_URL', qrattend_base_url());
