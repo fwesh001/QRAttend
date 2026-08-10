@@ -51,6 +51,13 @@ function db_connect(): PDO
         PDO::MYSQL_ATTR_FOUND_ROWS  => true,                     // accurate row counts
     ];
 
+    // Enable TLS when a CA certificate is available (required by Aiven MySQL).
+    // Plain-text local dev (XAMPP) is unaffected because no CA is present.
+    if (defined('DB_SSL_CA') && DB_SSL_CA !== '' && is_file(DB_SSL_CA)) {
+        $options[PDO::MYSQL_ATTR_SSL_CA]                 = DB_SSL_CA;
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+    }
+
     try {
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         // Extra charset hardening at the connection level

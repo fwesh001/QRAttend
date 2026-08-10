@@ -198,6 +198,9 @@ define('DB_NAME',    qrattend_env('DB_NAME', 'qrattend'));
 define('DB_USER',    qrattend_env('DB_USER', 'root'));
 define('DB_PASS',    qrattend_env('DB_PASS', ''));
 define('DB_CHARSET', qrattend_env('DB_CHARSET', 'utf8mb4'));
+// CA certificate for TLS-required providers (Aiven etc.). Falls back to the
+// bundled copy, and if absent the PDO layer simply connects without TLS.
+define('DB_SSL_CA',  qrattend_env('DB_SSL_CA', __DIR__ . '/ssl/ca.pem'));
 
 // Load the PDO connection manager so get_db() is available to every script
 // that includes config.php. database.php self-guards against double-loading.
