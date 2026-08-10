@@ -34,11 +34,18 @@ function db_connect(): PDO
         return $pdo;
     }
 
+    // Clean up DB_HOST just in case the user accidentally included the port (e.g. host:port)
+    $host = DB_HOST;
+    if (strpos($host, ':') !== false) {
+        $hostParts = explode(':', $host);
+        $host = $hostParts[0];
+    }
+
     // DSN built from constants defined in config.php (no user input concatenated)
     $port = defined('DB_PORT') ? DB_PORT : '3306';
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=%s',
-        DB_HOST,
+        $host,
         $port,
         DB_NAME,
         DB_CHARSET
