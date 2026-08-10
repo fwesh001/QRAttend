@@ -193,10 +193,10 @@ CSS);
 // 5. DATABASE CREDENTIALS (exposed to database.php via constants)
 //    Never echo these; they are consumed only by the PDO layer.
 // =============================================================================
-define('DB_HOST',    qrattend_env('DB_HOST', 'localhost'));
-define('DB_PORT',    qrattend_env('DB_PORT', '3306'));
-define('DB_NAME',    qrattend_env('DB_NAME', 'qrattend'));
-define('DB_USER',    qrattend_env('DB_USER', 'root'));
+define('DB_HOST',    qrattend_env('DB_HOST', 'mysql-1a8f2d99-qrattend.d.aivencloud.com'));
+define('DB_PORT',    qrattend_env('DB_PORT', '24181'));
+define('DB_NAME',    qrattend_env('DB_NAME', 'defaultdb'));
+define('DB_USER',    qrattend_env('DB_USER', 'avnadmin'));
 define('DB_PASS',    qrattend_env('DB_PASS', ''));
 define('DB_CHARSET', qrattend_env('DB_CHARSET', 'utf8mb4'));
 // CA certificate for TLS-required providers (Aiven etc.). Falls back to the
