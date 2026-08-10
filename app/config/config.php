@@ -194,6 +194,7 @@ CSS);
 //    Never echo these; they are consumed only by the PDO layer.
 // =============================================================================
 define('DB_HOST',    qrattend_env('DB_HOST', 'localhost'));
+define('DB_PORT',    qrattend_env('DB_PORT', '3306'));
 define('DB_NAME',    qrattend_env('DB_NAME', 'qrattend'));
 define('DB_USER',    qrattend_env('DB_USER', 'root'));
 define('DB_PASS',    qrattend_env('DB_PASS', ''));
