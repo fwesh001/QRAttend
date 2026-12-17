@@ -1,32 +1,55 @@
 const fs = require('fs');
 const mysql = require('mysql2/promise');
 
+const REQUIRED_ENV = [
+  'AIVEN_HOST',
+  'AIVEN_PORT',
+  'AIVEN_USER',
+  'AIVEN_PASSWORD',
+  'AIVEN_DATABASE',
+];
+
 async function importDb() {
-  console.log("Connecting to Aiven MySQL...");
+  const missing = REQUIRED_ENV.filter((name) => !process.env[name]);
+  if (missing.length > 0) {
+    console.error(
+      `Missing required environment variables: ${missing.join(', ')}. ` +
+        'Copy .env.example to .env (or export them) and fill in your Aiven MySQL credentials.'
+    );
+    process.exit(1);
+  }
+
+  const sqlPath = process.argv[2] || 'sql/schema.sql';
+
+  console.log('Connecting to Aiven MySQL...');
+  let connection;
   try {
-    const connection = await mysql.createConnection({
-      host: 'mysql-3a0ec4f4-qrattend.f.aivencloud.com',
-      port: 24181,
-      user: process.env.AIVEN_USER || 'avnadmin',
+    connection = await mysql.createConnection({
+      host: process.env.AIVEN_HOST,
+      port: Number(process.env.AIVEN_PORT),
+      user: process.env.AIVEN_USER,
       password: process.env.AIVEN_PASSWORD,
-      database: process.env.AIVEN_DATABASE || 'defaultdb',
+      database: process.env.AIVEN_DATABASE,
       ssl: {
-        rejectUnauthorized: false
+        rejectUnauthorized: false,
       },
-      multipleStatements: true
+      multipleStatements: true,
     });
 
-    console.log("Connected successfully! Reading SQL file...");
-    const sql = fs.readFileSync('qrattend.sql', 'utf8');
+    console.log(`Reading ${sqlPath}...`);
+    const sql = fs.readFileSync(sqlPath, 'utf8');
 
-    console.log("Executing SQL...");
-    await connection.query('SET SESSION sql_require_primary_key = 0;');
+    console.log('Importing schema...');
+    await connection.query('SET FOREIGN_KEY_CHECKS = 0');
     await connection.query(sql);
+    await connection.query('SET FOREIGN_KEY_CHECKS = 1');
 
-    console.log("Database import complete! Closing connection...");
-    await connection.end();
+    console.log('Import complete.');
   } catch (error) {
-    console.error("Error during import:", error);
+    console.error('Import failed:', error.message);
+    process.exitCode = 1;
+  } finally {
+    if (connection) await connection.end();
   }
 }
 
