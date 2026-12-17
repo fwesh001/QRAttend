@@ -1,5 +1,4 @@
 /.agents
-/.env.example
 /PRD.md
 /scaffold.ps1
 .htaccess
@@ -7,3 +6,11 @@
 note.txt
 .vscode/mcp.json
 .github/skills/edits/SKILL.md
+
+.env
+.env.*
+!.env.example
+/qrattend.sql
+*.sql.dump
+*dump*.sql
+*.dump
