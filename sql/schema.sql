@@ -205,39 +205,6 @@ CREATE TABLE `audit_logs` (
   KEY `idx_audit_timestamp` (`timestamp`)        -- time-range viewer
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- =============================================================================
--- 10. SAMPLE SEEDING DATA  (for local testing / demo)
---     Default password for every seeded account is:  password123
---     (bcrypt hash below generated with PASSWORD_BCRYPT, cost 10)
--- =============================================================================
-SET @seed_pw = '$2b$10$.UmlCxlsfO5RXDsq75VmWeG1KwjB0dOCVmNGKTHJLKBKpiPmLK1da';
-
--- 10.1 Department
-INSERT INTO `departments` (`name`, `faculty`) VALUES
-  ('Computer Science', 'School of Technology');
-
--- 10.2 Administrator (1)
-INSERT INTO `administrators` (`name`, `username`, `email`, `password`) VALUES
-  ('System Administrator', 'admin', 'admin@qrattend.edu', @seed_pw);
-
--- 10.3 Lecturer (1)  -> linked to the Computer Science department (id = 1)
-INSERT INTO `lecturers` (`staff_no`, `name`, `email`, `password`, `department_id`) VALUES
-  ('STAFF/001', 'Dr. Ada Okafor', 'ada.okafor@qrattend.edu', @seed_pw, 1);
-
--- 10.4 Students (3)  -> HND II, Computer Science (id = 1)
-INSERT INTO `students` (`matric_no`, `name`, `level`, `email`, `password`, `department_id`) VALUES
-  ('CSC/HND/001', 'Okpihumu Peter James', 'HND II', 'okpihumu.peter@qrattend.edu', @seed_pw, 1),
-  ('CSC/HND/002', 'Mary Johnson',         'HND II', 'mary.johnson@qrattend.edu',   @seed_pw, 1),
-  ('CSC/HND/003', 'Musa Ibrahim',         'HND II', 'musa.ibrahim@qrattend.edu',   @seed_pw, 1);
-
--- 10.5 Course (1)  -> CSC 401
-INSERT INTO `courses` (`course_code`, `course_title`, `credit_units`) VALUES
-  ('CSC 401', 'Database Management Systems', 3);
-
--- 10.6 Allocation  -> lecturer (id = 1) to course (id = 1)
-INSERT INTO `course_allocations` (`lecturer_id`, `course_id`) VALUES
-  (1, 1);
-
--- =============================================================================
--- End of schema.sql
--- =============================================================================
+-- ==========================================
+-- End of schema.sql (schema only, no seed data)
+-- ==========================================
